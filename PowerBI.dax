@@ -1,0 +1,25 @@
+Projekte gesamt = DISTINCTCOUNT(projects[id]) + 0
+
+Aufgaben gesamt = COUNTROWS(tasks) + 0
+
+Aufgaben erledigt = CALCULATE([Aufgaben gesamt], KEEPFILTERS(tasks[status] = "Erledigt"))
+
+Fortschritt = DIVIDE([Aufgaben erledigt], [Aufgaben gesamt], 0)
+
+Aufgaben ueberfaellig = CALCULATE([Aufgaben gesamt], KEEPFILTERS(tasks[status] <> "Erledigt"), KEEPFILTERS(tasks[deadline] < TODAY()))
+
+Meilensteine erreicht = CALCULATE([Aufgaben erledigt], KEEPFILTERS(tasks[milestone] = 1))
+
+Planbudget = SUM(projects[budget_eur]) + 0
+
+Istkosten = SUM(expenses[amount_eur]) + 0
+
+Restbudget = [Planbudget] - [Istkosten]
+
+Budgetverbrauch = DIVIDE([Istkosten], [Planbudget], 0)
+
+Planstunden = SUM(tasks[planned_hours]) + 0
+
+Iststunden = SUM(tasks[actual_hours]) + 0
+
+Stundenabweichung = [Iststunden] - [Planstunden]
